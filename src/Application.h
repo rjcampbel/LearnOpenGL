@@ -4,12 +4,12 @@
 
 #include "Camera.h"
 #include "Context.h"
-
+#include "SmileyCubeApp.h"
 class Application
 {
 public:
    Application();
-   virtual ~Application();
+   virtual ~Application() = default;
 
    void run();
 
@@ -21,7 +21,5 @@ private:
    Window m_Window;
    Camera m_Camera;
    Context ctx;
-   float deltaTime;
-   float lastFrame;
-   float mix_ratio = 0.0f;
+   SmileyCubeApp smileyCube;
 };
