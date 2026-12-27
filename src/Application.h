@@ -4,6 +4,7 @@
 
 #include "Camera.h"
 #include "Context.h"
+#include "LightingCube.h"
 #include "SmileyCubeApp.h"
 class Application
 {
@@ -21,5 +22,6 @@ private:
    Window m_Window;
    Camera m_Camera;
    Context ctx;
-   SmileyCubeApp smileyCube;
+   // SmileyCubeApp smileyCube;
+   LightingCube lightingCube;
 };

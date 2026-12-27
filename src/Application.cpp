@@ -28,7 +28,8 @@ static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 
 Application::Application() :
    ctx(this),
-   smileyCube(m_Window, m_Camera)
+   // smileyCube(m_Window, m_Camera),
+   lightingCube(m_Window, m_Camera)
 {
    double xpos, ypos;
    glfwGetCursorPos(m_Window.GetWindow(), &xpos, &ypos);
@@ -48,7 +49,8 @@ void Application::run()
    while (!glfwWindowShouldClose(m_Window.GetWindow())) {
       processInput();
 
-      smileyCube.Render(renderer);
+      // smileyCube.Render(renderer);
+      lightingCube.Render(renderer);
 
        /* Swap front and back buffers */
       GL_CALL(glfwSwapBuffers(m_Window.GetWindow()));
@@ -64,5 +66,6 @@ void Application::processInput()
       glfwSetWindowShouldClose(m_Window.GetWindow(), true);
    }
 
-   smileyCube.ProcessInput();
+   // smileyCube.ProcessInput();
+   lightingCube.ProcessInput();
 }

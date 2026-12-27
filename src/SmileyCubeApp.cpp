@@ -46,7 +46,6 @@ void SmileyCubeApp::Render(Renderer& renderer)
       shader.SetUniformMatrix4fv("model", model);
       renderer.Draw(va, shader, 0, 36);
    }
-
 }
 
 void SmileyCubeApp::ProcessInput()
