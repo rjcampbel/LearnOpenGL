@@ -5,7 +5,6 @@
 #include "Camera.h"
 #include "Renderer.h"
 #include "Shader.h"
-#include "Texture.h"
 #include "VertexBuffer.h"
 #include "VertexBufferLayout.h"
 #include "Window.h"
@@ -14,18 +13,18 @@ class LightingCube
 {
 public:
    LightingCube(Window& window, Camera& camera);
-   virtual ~LightingCube();
+   virtual ~LightingCube() = default;
 
    void Render(Renderer& renderer);
    void ProcessInput();
 
 private:
-   Shader shader{"res/shaders/smiley_cubes.glsl"};
-   Texture texture1{"res/img/container.jpg", GL_RGB};
-   Texture texture2{"res/img/awesomeface.png", GL_RGBA};
+   Shader cubeShader{"res/shaders/lighted_cube.glsl"};
+   Shader lightingShader{"res/shaders/lighting_cube.glsl"};
    Camera& camera;
    Window& window;
-   VertexArray va;
+   VertexArray va_cube;
+   VertexArray va_light;
    VertexBuffer vb;
    VertexBufferLayout layout;
 

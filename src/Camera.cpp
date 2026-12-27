@@ -50,6 +50,7 @@ void Camera::UpdateDirection(double xpos, double ypos)
    direction.y = sin(glm::radians(pitch));
    direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
    cameraFront = glm::normalize(direction);
+   cameraRight = glm::normalize(glm::cross(cameraFront, cameraUp));
    UpdateView();
 }
 
@@ -69,25 +70,25 @@ void Camera::UpdateFov(double yoffset)
 
 void Camera::MoveLeft(float speed)
 {
-   cameraPos -= glm::normalize(glm::cross(cameraFront, cameraUp)) * speed;
+   cameraPos -= cameraRight * speed;
    UpdateView();
 }
 
 void Camera::MoveRight(float speed)
 {
-   cameraPos += glm::normalize(glm::cross(cameraFront, cameraUp)) * speed;
+   cameraPos += cameraRight * speed;
    UpdateView();
 }
 
 void Camera::MoveForward(float speed)
 {
-   cameraPos += speed * cameraFront;
+   cameraPos += cameraFront * speed;
    UpdateView();
 }
 
 void Camera::MoveBackward(float speed)
 {
-   cameraPos -= speed * cameraFront;
+   cameraPos -= cameraFront * speed;
    UpdateView();
 }
 
@@ -99,6 +100,5 @@ void Camera::SetInitialPosition(double xpos, double ypos)
 
 void Camera::UpdateView()
 {
-   cameraPos.y = 0.0f;
    view = glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
 }

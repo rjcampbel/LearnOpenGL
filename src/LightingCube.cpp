@@ -11,12 +11,8 @@ LightingCube::LightingCube(Window& window, Camera& camera) :
 {
    layout.Push<float>(3);
    layout.Push<float>(2);
-
-   va.AddBuffer(vb, layout);
-}
-
-LightingCube::~LightingCube()
-{
+   va_cube.AddBuffer(vb, layout);
+   va_light.AddBuffer(vb, layout);
 }
 
 void LightingCube::Render(Renderer& renderer)
@@ -26,18 +22,27 @@ void LightingCube::Render(Renderer& renderer)
    lastFrame = currentFrame;
 
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
-   texture1.Bind();
-   texture2.Bind();
-   shader.Bind();
-   shader.SetUniform1f("mix_ratio", mix_ratio);
-   shader.SetUniformMatrix4fv("projection", camera.GetProjection());
-   shader.SetUniformMatrix4fv("view", camera.GetView());
-   va.Bind();
+
+   cubeShader.Bind();
+   cubeShader.SetUniformMatrix4fv("projection", camera.GetProjection());
+   cubeShader.SetUniformMatrix4fv("view", camera.GetView());
+   cubeShader.SetUniform3f("objectColor", 1.0f, 0.5f, 0.31f);
+   cubeShader.SetUniform3f("lightColor", 1.0f, 1.0f, 1.0f);
 
    glm::mat4 model = glm::mat4(1.0f);
-   model = glm::translate(model, cubePositions[0]);
-   shader.SetUniformMatrix4fv("model", model);
-   renderer.Draw(va, shader, 0, 36);
+   cubeShader.SetUniformMatrix4fv("model", model);
+   renderer.Draw(va_cube, cubeShader, 0, 36);
+
+   glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
+   model = glm::mat4(1.0f);
+   model = glm::translate(model, lightPos);
+   model = glm::scale(model, glm::vec3(0.2f));
+
+   lightingShader.Bind();
+   lightingShader.SetUniformMatrix4fv("projection", camera.GetProjection());
+   lightingShader.SetUniformMatrix4fv("view", camera.GetView());
+   lightingShader.SetUniformMatrix4fv("model", model);
+   renderer.Draw(va_light, lightingShader, 0, 36);
 }
 
 void LightingCube::ProcessInput()

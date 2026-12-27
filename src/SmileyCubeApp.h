@@ -18,7 +18,7 @@ public:
    void ProcessInput();
 
 private:
-   Shader shader{"res/shaders/smiley_cubes.glsl"};
+   Shader shader{"res/shaders/textured_cube.glsl"};
    Texture texture1{"res/img/container.jpg", GL_RGB};
    Texture texture2{"res/img/awesomeface.png", GL_RGBA};
    Camera& camera;
