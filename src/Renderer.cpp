@@ -26,8 +26,9 @@ Renderer::~Renderer()
 {
 }
 
-void Renderer::Clear() const
+void Renderer::Clear(float r, float g, float b, float a) const
 {
+   GL_CALL(glClearColor(r, g, b, a));
    GL_CALL(glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT));
 }
 
@@ -37,4 +38,11 @@ void Renderer::Draw(const VertexArray &va, const IndexBuffer &ib, const Shader &
    va.Bind();
    ib.Bind();
    GL_CALL(glDrawElements(GL_TRIANGLES, ib.GetCount(), GL_UNSIGNED_INT, nullptr));
+}
+
+void Renderer::Draw(const VertexArray &va, const Shader &shader, int start, int count)
+{
+   shader.Bind();
+   va.Bind();
+   GL_CALL(glDrawArrays(GL_TRIANGLES, start, count));
 }

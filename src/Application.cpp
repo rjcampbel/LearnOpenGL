@@ -27,8 +27,6 @@ Application::~Application()
 {
 }
 
-static float mix_ratio = 0.0f;
-
 void mouse_callback(GLFWwindow* window, double xpos, double ypos)
 {
    Context* ctx = static_cast<Context*>(glfwGetWindowUserPointer(window));
@@ -44,7 +42,7 @@ void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 void Application::run()
 {
    Renderer renderer;
-   Shader shader1("res/shaders/basic_shader.glsl");
+   Shader shader("res/shaders/basic_shader.glsl");
    Texture texture1("res/img/container.jpg", GL_RGB);
    Texture texture2("res/img/awesomeface.png", GL_RGBA);
 
@@ -57,7 +55,7 @@ void Application::run()
    layout.Push<float>(3);
    layout.Push<float>(2);
 
-   float vertices1[] = {
+   float vertices[] = {
      -0.5f, -0.5f, -0.5f,  0.0f, 0.0f,
       0.5f, -0.5f, -0.5f,  1.0f, 0.0f,
       0.5f,  0.5f, -0.5f,  1.0f, 1.0f,
@@ -115,14 +113,9 @@ void Application::run()
       glm::vec3(-1.3f,  1.0f, -1.5f)
    };
 
-   VertexArray va1;
-   VertexBuffer vb1(vertices1, 5*36*sizeof(float));
-   va1.AddBuffer(vb1, layout);
-   GLuint indices1 [] = {
-      // 0, 1, 3,
-      // 1, 2, 3,
-   };
-   IndexBuffer ib1(indices1, 6);
+   VertexArray va;
+   VertexBuffer vb(vertices, sizeof(vertices));
+   va.AddBuffer(vb, layout);
 
    const float radius = 10.0f;
    while (!glfwWindowShouldClose(m_Window.GetWindow())) {
@@ -132,18 +125,17 @@ void Application::run()
 
       processInput();
 
-      glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-      renderer.Clear();
+      renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
 
       texture1.Bind();
       texture2.Bind();
 
-      shader1.Bind();
-      shader1.SetUniform1f("mix_ratio", mix_ratio);
-      shader1.SetUniformMatrix4fv("projection", m_Camera.GetProjection());
-      shader1.SetUniformMatrix4fv("view", m_Camera.GetView());
+      shader.Bind();
+      shader.SetUniform1f("mix_ratio", mix_ratio);
+      shader.SetUniformMatrix4fv("projection", m_Camera.GetProjection());
+      shader.SetUniformMatrix4fv("view", m_Camera.GetView());
 
-      va1.Bind();
+      va.Bind();
 
       for (int i = 0; i < 10; i++) {
          glm::mat4 model = glm::mat4(1.0f);
@@ -154,11 +146,9 @@ void Application::run()
          } else {
             model = glm::rotate(model, glm::radians(angle), glm::vec3(1.0f, 0.3f, 0.5f));
          }
-         shader1.SetUniformMatrix4fv("model", model);
-         glDrawArrays(GL_TRIANGLES, 0, 36);
+         shader.SetUniformMatrix4fv("model", model);
+         renderer.Draw(va, shader, 0, 36);
       }
-      // renderer.Draw(va1, ib1, shader1);
-
 
        /* Swap front and back buffers */
       GL_CALL(glfwSwapBuffers(m_Window.GetWindow()));

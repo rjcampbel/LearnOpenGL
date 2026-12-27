@@ -23,4 +23,5 @@ private:
    Context ctx;
    float deltaTime;
    float lastFrame;
+   float mix_ratio = 0.0f;
 };

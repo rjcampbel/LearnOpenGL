@@ -21,8 +21,9 @@ public:
    Renderer();
    virtual ~Renderer();
 
-   void Clear() const;
+   void Clear(float r, float g, float b, float a) const;
    void Draw(const VertexArray& va, const IndexBuffer& ib, const Shader& shader);
+   void Draw(const VertexArray& va, const Shader& shader, int start, int count);
 
 private:
 };
