@@ -13,6 +13,18 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
 
+static void mouse_callback(GLFWwindow* window, double xpos, double ypos)
+{
+   Context* ctx = static_cast<Context*>(glfwGetWindowUserPointer(window));
+   ctx->app->GetCamera().UpdateDirection(xpos, ypos);
+}
+
+static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
+{
+   Context* ctx = static_cast<Context*>(glfwGetWindowUserPointer(window));
+   ctx->app->GetCamera().UpdateFov(yoffset);
+}
+
 Application::Application() :
    m_Window(),
    ctx(this)
@@ -25,18 +37,6 @@ Application::Application() :
 
 Application::~Application()
 {
-}
-
-void mouse_callback(GLFWwindow* window, double xpos, double ypos)
-{
-   Context* ctx = static_cast<Context*>(glfwGetWindowUserPointer(window));
-   ctx->app->GetCamera().UpdateDirection(xpos, ypos);
-}
-
-void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
-{
-   Context* ctx = static_cast<Context*>(glfwGetWindowUserPointer(window));
-   ctx->app->GetCamera().UpdateFov(yoffset);
 }
 
 void Application::run()
