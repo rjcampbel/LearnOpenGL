@@ -23,6 +23,8 @@ void LightingCube::Render(Renderer& renderer)
    lastFrame = currentFrame;
 
    glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
+   lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
+   lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
 
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
 
