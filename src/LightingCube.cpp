@@ -11,6 +11,7 @@ LightingCube::LightingCube(Window& window, Camera& camera) :
 {
    layout.Push<float>(3);
    layout.Push<float>(2);
+   layout.Push<float>(3);
    va_cube.AddBuffer(vb, layout);
    va_light.AddBuffer(vb, layout);
 }
@@ -21,19 +22,24 @@ void LightingCube::Render(Renderer& renderer)
    deltaTime = currentFrame - lastFrame;
    lastFrame = currentFrame;
 
+   glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
+
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
 
+   // Draw the cube
    cubeShader.Bind();
    cubeShader.SetUniformMatrix4fv("projection", camera.GetProjection());
    cubeShader.SetUniformMatrix4fv("view", camera.GetView());
    cubeShader.SetUniform3f("objectColor", 1.0f, 0.5f, 0.31f);
    cubeShader.SetUniform3f("lightColor", 1.0f, 1.0f, 1.0f);
+   cubeShader.SetUniform3f("lightPos", lightPos.x, lightPos.y, lightPos.z);
+   cubeShader.SetUniform3f("viewPos", camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
 
    glm::mat4 model = glm::mat4(1.0f);
    cubeShader.SetUniformMatrix4fv("model", model);
    renderer.Draw(va_cube, cubeShader, 0, 36);
 
-   glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
+   // Draw the light source (also a cube)
    model = glm::mat4(1.0f);
    model = glm::translate(model, lightPos);
    model = glm::scale(model, glm::vec3(0.2f));

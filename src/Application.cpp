@@ -28,7 +28,7 @@ static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
 
 Application::Application(int windowWidth, int windowHeight) :
    window(windowWidth, windowHeight),
-   camera(windowWidth, windowHeight, {0.0, 0.0, 3.0}),
+   camera(windowWidth, windowHeight, {2.91453, 1.71573, 2.46408}),
    ctx(this),
    // smileyCube(window, camera),
    lightingCube(window, camera)

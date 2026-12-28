@@ -3,17 +3,18 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <GLFW/glfw3.h>
+#include <iostream>
 
 Camera::Camera(int windowWidth, int windowHeight, glm::vec3 position) :
    cameraPos(position),
-   cameraFront(0.0f, 0.0f, -1.0f),
-   cameraUp(0.0f, 1.0f, 0.0f),
+   cameraFront(-0.793703, -0.408331, -0.450889),
+   cameraUp(),
    cameraRight(),
-   worldUp(cameraUp),
-   pitch(0.0f),
-   yaw(-90.0f),
-   lastX(windowWidth / 2),
-   lastY(windowHeight / 2),
+   worldUp(0.0f, 1.0f, 0.0f),
+   pitch(-24.1f),
+   yaw(-151.0f),
+   lastX(139),
+   lastY(441),
    firstMouse(true),
    sensitivity(0.1f),
    fov(45.0f)
@@ -100,4 +101,12 @@ void Camera::UpdateCameraVectors()
    cameraFront = glm::normalize(front);
    cameraRight = glm::normalize(glm::cross(cameraFront, worldUp));
    cameraUp = glm::normalize(glm::cross(cameraRight, cameraFront));
+
+   std::cout << "Front: " << cameraFront.x << ", " << cameraFront.y << ", " << cameraFront.z  << std::endl;
+   std::cout << "Pos: " << cameraPos.x << ", " << cameraPos.y << ", " << cameraPos.z << std::endl;
+   std::cout << "Yaw: " << yaw << std::endl;
+   std::cout << "Pitch: " << pitch << std::endl;
+   std::cout << "LastX: " << lastX << std::endl;
+   std::cout << "LastY: " << lastY << std::endl;
+   std::cout << "FOV: " << fov << std::endl;
 }

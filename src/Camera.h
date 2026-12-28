@@ -27,7 +27,7 @@ private:
    glm::vec3 cameraFront;
    glm::vec3 cameraUp;
    glm::vec3 cameraRight;
-   glm::vec3 worldUp = cameraUp;
+   glm::vec3 worldUp;
 
    float pitch;
    float yaw;
