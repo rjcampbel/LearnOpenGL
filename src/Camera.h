@@ -14,7 +14,6 @@ public:
    void MoveRight(float speed);
    void MoveForward(float speed);
    void MoveBackward(float speed);
-   void SetInitialPosition(double xpos, double ypos);
 
    const glm::mat4 GetView() const;
    const glm::mat4 GetProjection() const;

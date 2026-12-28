@@ -81,11 +81,6 @@ void Camera::MoveBackward(float speed)
    cameraPos -= cameraFront * speed;
 }
 
-void Camera::SetInitialPosition(double xpos, double ypos)
-{
-   UpdateDirection(xpos, ypos);
-}
-
 const glm::mat4 Camera::GetView() const
 {
    return glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
