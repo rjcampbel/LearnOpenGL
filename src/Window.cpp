@@ -4,8 +4,8 @@
 
 #include <iostream>
 
-Window::Window() :
-   m_Window(nullptr)
+Window::Window(int width, int height) :
+   window(nullptr)
 {
    /* Initialize the library */
    if (!glfwInit())
@@ -17,22 +17,21 @@ Window::Window() :
    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
    /* Create a windowed mode window and its OpenGL context */
-   GLFWwindow* window = glfwCreateWindow(800, 600, "Hello World", NULL, NULL);
+   GLFWwindow* window = glfwCreateWindow(width, height, "Learn OpenGL", NULL, NULL);
    if (!window)
    {
       glfwTerminate();
       return;
    }
-   m_Window = window;
+   this->window = window;
 
    /* Make the window's context current */
    glfwMakeContextCurrent(window);
-   glfwSwapInterval(1);
    glEnable(GL_DEPTH_TEST);
    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
    GL_CALL(const GLubyte* version = glGetString(GL_VERSION));
-   std::cout << glGetString(GL_VERSION) << std::endl;
+   std::cout << version << std::endl;
 }
 
 Window::~Window()
@@ -42,5 +41,5 @@ Window::~Window()
 
 void Window::SetContext(Context *context)
 {
-   GL_CALL(glfwSetWindowUserPointer(m_Window, context));
+   GL_CALL(glfwSetWindowUserPointer(window, context));
 }

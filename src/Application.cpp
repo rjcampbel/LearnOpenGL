@@ -26,15 +26,14 @@ static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
    ctx->app->GetCamera().UpdateFov(yoffset);
 }
 
-Application::Application() :
+Application::Application(int windowWidth, int windowHeight) :
+   window(windowWidth, windowHeight),
+   camera(windowWidth, windowHeight, {0.0, 0.0, 3.0}),
    ctx(this),
-   // smileyCube(m_Window, m_Camera),
-   lightingCube(m_Window, m_Camera)
+   // smileyCube(window, camera),
+   lightingCube(window, camera)
 {
-   double xpos, ypos;
-   glfwGetCursorPos(m_Window.GetWindow(), &xpos, &ypos);
-   m_Camera.SetInitialPosition(xpos, ypos);
-   m_Window.SetContext(&ctx);
+   window.SetContext(&ctx);
 }
 
 void Application::run()
@@ -42,18 +41,18 @@ void Application::run()
    Renderer renderer;
 
    glEnable(GL_DEPTH_TEST);
-   glfwSetInputMode(m_Window.GetWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-   glfwSetCursorPosCallback(m_Window.GetWindow(), mouse_callback);
-   glfwSetScrollCallback(m_Window.GetWindow(), scroll_callback);
+   glfwSetInputMode(window.GetWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+   glfwSetCursorPosCallback(window.GetWindow(), mouse_callback);
+   glfwSetScrollCallback(window.GetWindow(), scroll_callback);
 
-   while (!glfwWindowShouldClose(m_Window.GetWindow())) {
+   while (!glfwWindowShouldClose(window.GetWindow())) {
       processInput();
 
       // smileyCube.Render(renderer);
       lightingCube.Render(renderer);
 
        /* Swap front and back buffers */
-      GL_CALL(glfwSwapBuffers(m_Window.GetWindow()));
+      GL_CALL(glfwSwapBuffers(window.GetWindow()));
 
       /* Poll for and process events */
       GL_CALL(glfwPollEvents());
@@ -62,8 +61,8 @@ void Application::run()
 
 void Application::processInput()
 {
-   if (glfwGetKey(m_Window.GetWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-      glfwSetWindowShouldClose(m_Window.GetWindow(), true);
+   if (glfwGetKey(window.GetWindow(), GLFW_KEY_ESCAPE) == GLFW_PRESS) {
+      glfwSetWindowShouldClose(window.GetWindow(), true);
    }
 
    // smileyCube.ProcessInput();

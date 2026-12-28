@@ -4,34 +4,36 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <GLFW/glfw3.h>
 
-Camera::Camera()
+Camera::Camera(int windowWidth, int windowHeight, glm::vec3 position) :
+   cameraPos(position),
+   cameraFront(0.0f, 0.0f, -1.0f),
+   cameraUp(0.0f, 1.0f, 0.0f),
+   cameraRight(),
+   worldUp(cameraUp),
+   pitch(0.0f),
+   yaw(-90.0f),
+   lastX(windowWidth / 2),
+   lastY(windowHeight / 2),
+   firstMouse(true),
+   sensitivity(0.1f),
+   fov(45.0f)
 {
-}
-
-Camera::~Camera()
-{
+   UpdateCameraVectors();
 }
 
 void Camera::UpdateDirection(double xpos, double ypos)
 {
-   static float pitch = 0.0f;
-   static float yaw = -90.0;
-   static float lastX = 400;
-   static float lastY = 300;
-   static bool firstMouse = true;
-
    if (firstMouse) {
-      lastX = xpos;
-      lastY = ypos;
+      lastX = static_cast<float>(xpos);
+      lastY = static_cast<float>(ypos);
       firstMouse = false;
    }
 
    float xoffset = xpos - lastX;
-   float yoffset = lastY- ypos;
+   float yoffset = lastY - ypos;
    lastX = xpos;
    lastY = ypos;
 
-   const float sensitivity = 0.1f;
    xoffset *= sensitivity;
    yoffset *= sensitivity;
 
@@ -45,19 +47,11 @@ void Camera::UpdateDirection(double xpos, double ypos)
       pitch = -89.0f;
    }
 
-   glm::vec3 direction;
-   direction.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
-   direction.y = sin(glm::radians(pitch));
-   direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
-   cameraFront = glm::normalize(direction);
-   cameraRight = glm::normalize(glm::cross(cameraFront, cameraUp));
-   UpdateView();
+   UpdateCameraVectors();
 }
 
 void Camera::UpdateFov(double yoffset)
 {
-   static float fov = 45.0f;
-
    fov -= (float)yoffset;
    if (fov < 1.0f) {
       fov = 1.0f;
@@ -65,40 +59,50 @@ void Camera::UpdateFov(double yoffset)
    if (fov > 45.0f) {
       fov = 45.0f;
    }
-   projection = glm::perspective(glm::radians(fov), 800.0f / 600.0f, 0.1f, 100.0f);
 }
 
 void Camera::MoveLeft(float speed)
 {
    cameraPos -= cameraRight * speed;
-   UpdateView();
 }
 
 void Camera::MoveRight(float speed)
 {
    cameraPos += cameraRight * speed;
-   UpdateView();
 }
 
 void Camera::MoveForward(float speed)
 {
    cameraPos += cameraFront * speed;
-   UpdateView();
 }
 
 void Camera::MoveBackward(float speed)
 {
    cameraPos -= cameraFront * speed;
-   UpdateView();
 }
 
 void Camera::SetInitialPosition(double xpos, double ypos)
 {
    UpdateDirection(xpos, ypos);
-   UpdateFov(0.0);
 }
 
-void Camera::UpdateView()
+const glm::mat4 Camera::GetView() const
 {
-   view = glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
+   return glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
+}
+
+const glm::mat4 Camera::GetProjection() const
+{
+   return glm::perspective(glm::radians(fov), 800.0f / 600.0f, 0.1f, 100.0f);
+}
+
+void Camera::UpdateCameraVectors()
+{
+   glm::vec3 front;
+   front.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+   front.y = sin(glm::radians(pitch));
+   front.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+   cameraFront = glm::normalize(front);
+   cameraRight = glm::normalize(glm::cross(cameraFront, worldUp));
+   cameraUp = glm::normalize(glm::cross(cameraRight, cameraFront));
 }

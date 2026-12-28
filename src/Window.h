@@ -7,12 +7,12 @@
 class Window
 {
 public:
-   Window();
+   Window(int width, int height);
    virtual ~Window();
 
-   GLFWwindow* GetWindow() { return m_Window; }
+   GLFWwindow* GetWindow() { return window; }
    void SetContext(Context* context);
 
 private:
-   GLFWwindow* m_Window;
+   GLFWwindow* window;
 };

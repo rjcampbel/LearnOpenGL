@@ -9,18 +9,18 @@
 class Application
 {
 public:
-   Application();
+   Application(int windowWidth, int windowHeight);
    virtual ~Application() = default;
 
    void run();
 
-   Camera& GetCamera() { return m_Camera; }
+   Camera& GetCamera() { return camera; }
 
 private:
    void processInput();
 
-   Window m_Window;
-   Camera m_Camera;
+   Window window;
+   Camera camera;
    Context ctx;
    // SmileyCubeApp smileyCube;
    LightingCube lightingCube;

@@ -5,8 +5,8 @@
 class Camera
 {
 public:
-   Camera();
-   virtual ~Camera();
+   Camera(int windowWidth, int windowHeight, glm::vec3 position);
+   virtual ~Camera() = default;
 
    void UpdateDirection(double xpos, double ypos);
    void UpdateFov(double yoffset);
@@ -16,17 +16,25 @@ public:
    void MoveBackward(float speed);
    void SetInitialPosition(double xpos, double ypos);
 
-   const glm::mat4& GetView() const { return view; };
-   const glm::mat4& GetProjection() { return projection; }
+   const glm::mat4 GetView() const;
+   const glm::mat4 GetProjection() const;
+   const glm::vec3& GetPosition() { return cameraPos; }
 
 private:
-   void UpdateView();
+   void UpdateCameraVectors();
 
-   glm::vec3 cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
-   glm::vec3 cameraFront = glm::vec3(0.0f, 0.0f, -1.0f);
-   glm::vec3 cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
+   // Camera vectors
+   glm::vec3 cameraPos;
+   glm::vec3 cameraFront;
+   glm::vec3 cameraUp;
    glm::vec3 cameraRight;
-   glm::vec3 wordUp = cameraUp;
-   glm::mat4 view;
-   glm::mat4 projection;
+   glm::vec3 worldUp = cameraUp;
+
+   float pitch;
+   float yaw;
+   float lastX;
+   float lastY;
+   bool firstMouse;
+   const float sensitivity;
+   float fov;
 };
