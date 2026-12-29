@@ -22,20 +22,33 @@ void LightingCube::Render(Renderer& renderer)
    deltaTime = currentFrame - lastFrame;
    lastFrame = currentFrame;
 
-   glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
-   lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
-   lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
+   glm::vec3 lightPos(0.5f, 0.5f, 2.0f);
+   // lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
+   // lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
 
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
+
+   glm::vec3 lightColor;
+   lightColor.x = sin(glfwGetTime() * 2.0f);
+   lightColor.y = sin(glfwGetTime() * 0.7f);
+   lightColor.z = sin(glfwGetTime() * 1.3f);
+
+   glm::vec3 diffuseColor = lightColor * glm::vec3(0.5f);
+   glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f);
 
    // Draw the cube
    cubeShader.Bind();
    cubeShader.SetUniformMatrix4fv("projection", camera.GetProjection());
    cubeShader.SetUniformMatrix4fv("view", camera.GetView());
-   cubeShader.SetUniform3f("objectColor", 1.0f, 0.5f, 0.31f);
-   cubeShader.SetUniform3f("lightColor", 1.0f, 1.0f, 1.0f);
-   cubeShader.SetUniform3f("lightPos", lightPos.x, lightPos.y, lightPos.z);
    cubeShader.SetUniform3f("viewPos", camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
+   cubeShader.SetUniform3f("material.ambient", 1.0f, 0.5f, 0.31f);
+   cubeShader.SetUniform3f("material.diffuse", 1.0f, 0.5f, 0.31f);
+   cubeShader.SetUniform3f("material.specular", 0.5f, 0.5f, 0.5f);
+   cubeShader.SetUniform1f("material.shininess", 32);
+   cubeShader.SetUniform3f("light.ambient", ambientColor.x, ambientColor.y, ambientColor.z);
+   cubeShader.SetUniform3f("light.diffuse", diffuseColor.x, ambientColor.y, ambientColor.z);
+   cubeShader.SetUniform3f("light.specular", 1.0f, 1.0f, 1.0f);
+   cubeShader.SetUniform3f("light.position", lightPos.x, lightPos.y, lightPos.z);
 
    glm::mat4 model = glm::mat4(1.0f);
    cubeShader.SetUniformMatrix4fv("model", model);
