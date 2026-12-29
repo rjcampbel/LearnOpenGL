@@ -4,7 +4,11 @@
 
 #include <GLFW/glfw3.h>
 
+
 LightingCube::LightingCube(Window& window, Camera& camera) :
+   texture("res/img/container2.png", GL_RGBA),
+   texture_spec("res/img/container2_specular.png", GL_RGBA),
+   texture_emit("res/img/matrix.jpg", GL_RGB),
    camera(camera),
    window(window),
    vb(tex_cube::vertices, sizeof(tex_cube::vertices))
@@ -22,9 +26,9 @@ void LightingCube::Render(Renderer& renderer)
    deltaTime = currentFrame - lastFrame;
    lastFrame = currentFrame;
 
-   glm::vec3 lightPos(0.5f, 0.5f, 2.0f);
-   // lightPos.x = 1.0f + sin(glfwGetTime()) * 2.0f;
-   // lightPos.y = sin(glfwGetTime() / 2.0f) * 1.0f;
+   glm::vec3 lightPos(1.2f, 1.0f, 1.2f);
+   lightPos.x = sin(glfwGetTime());
+   lightPos.z = sin(glfwGetTime());
 
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
 
@@ -37,16 +41,19 @@ void LightingCube::Render(Renderer& renderer)
    glm::vec3 ambientColor = diffuseColor * glm::vec3(0.2f);
 
    // Draw the cube
+   texture.Bind();
+   texture_spec.Bind();
+   texture_emit.Bind();
    cubeShader.Bind();
    cubeShader.SetUniformMatrix4fv("projection", camera.GetProjection());
    cubeShader.SetUniformMatrix4fv("view", camera.GetView());
    cubeShader.SetUniform3f("viewPos", camera.GetPosition().x, camera.GetPosition().y, camera.GetPosition().z);
-   cubeShader.SetUniform3f("material.ambient", 1.0f, 0.5f, 0.31f);
-   cubeShader.SetUniform3f("material.diffuse", 1.0f, 0.5f, 0.31f);
-   cubeShader.SetUniform3f("material.specular", 0.5f, 0.5f, 0.5f);
+   cubeShader.SetUniform1i("material.diffuse", 0);
+   cubeShader.SetUniform1i("material.specular", 1);
    cubeShader.SetUniform1f("material.shininess", 32);
+   cubeShader.SetUniform1i("material.emission", 2);
    cubeShader.SetUniform3f("light.ambient", ambientColor.x, ambientColor.y, ambientColor.z);
-   cubeShader.SetUniform3f("light.diffuse", diffuseColor.x, ambientColor.y, ambientColor.z);
+   cubeShader.SetUniform3f("light.diffuse", diffuseColor.x, diffuseColor.y, diffuseColor.z);
    cubeShader.SetUniform3f("light.specular", 1.0f, 1.0f, 1.0f);
    cubeShader.SetUniform3f("light.position", lightPos.x, lightPos.y, lightPos.z);
 
@@ -63,6 +70,7 @@ void LightingCube::Render(Renderer& renderer)
    lightingShader.SetUniformMatrix4fv("projection", camera.GetProjection());
    lightingShader.SetUniformMatrix4fv("view", camera.GetView());
    lightingShader.SetUniformMatrix4fv("model", model);
+   lightingShader.SetUniform3f("lightColor", lightColor.x, lightColor.y, lightColor.z);
    renderer.Draw(va_light, lightingShader, 0, 36);
 }
 

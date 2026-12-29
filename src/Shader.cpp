@@ -142,6 +142,11 @@ void Shader::SetUniform1f(const std::string &name, float f)
    GL_CALL(glUniform1f(GetUniformLocation(name), f));
 }
 
+void Shader::SetUniform1i(const std::string &name, int i)
+{
+   GL_CALL(glUniform1i(GetUniformLocation(name), i));
+}
+
 void Shader::SetUniformMatrix4fv(const std::string &name, const glm::mat4 &trans)
 {
    GL_CALL(glUniformMatrix4fv(GetUniformLocation(name), 1, GL_FALSE, glm::value_ptr(trans)));

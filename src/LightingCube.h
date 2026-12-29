@@ -5,6 +5,7 @@
 #include "Camera.h"
 #include "Renderer.h"
 #include "Shader.h"
+#include "Texture.h"
 #include "VertexBuffer.h"
 #include "VertexBufferLayout.h"
 #include "Window.h"
@@ -21,6 +22,9 @@ public:
 private:
    Shader cubeShader{"res/shaders/lighted_cube.glsl"};
    Shader lightingShader{"res/shaders/lighting_cube.glsl"};
+   Texture texture;
+   Texture texture_spec;
+   Texture texture_emit;
    Camera& camera;
    Window& window;
    VertexArray va_cube;

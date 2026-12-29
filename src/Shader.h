@@ -16,6 +16,7 @@ public:
    void SetUniform4f(const std::string& name, float v1, float v2, float v3, float v4);
    void SetUniform3f(const std::string& name, float v1, float v2, float v3);
    void SetUniform1f(const std::string& name, float f);
+   void SetUniform1i(const std::string& name, int i);
    void SetUniformMatrix4fv(const std::string& name, const glm::mat4& trans);
 
 private:
