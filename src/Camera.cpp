@@ -7,14 +7,14 @@
 
 Camera::Camera(int windowWidth, int windowHeight, glm::vec3 position) :
    cameraPos(position),
-   cameraFront(-0.793703, -0.408331, -0.450889),
+   cameraFront(0.0f, 0.0f, -1.0f),
    cameraUp(),
    cameraRight(),
    worldUp(0.0f, 1.0f, 0.0f),
-   pitch(-24.1f),
-   yaw(-151.0f),
-   lastX(139),
-   lastY(441),
+   pitch(0.0f),
+   yaw(-90.0f),
+   lastX(windowWidth / 2),
+   lastY(windowHeight / 2),
    firstMouse(true),
    sensitivity(0.1f),
    fov(45.0f)

@@ -26,9 +26,16 @@ static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset)
    ctx->app->GetCamera().UpdateFov(yoffset);
 }
 
+static void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+{
+    // make sure the viewport matches the new window dimensions; note that width and
+    // height will be significantly larger than specified on retina displays.
+    glViewport(0, 0, width, height);
+}
+
 Application::Application(int windowWidth, int windowHeight) :
    window(windowWidth, windowHeight),
-   camera(windowWidth, windowHeight, {2.91453, 1.71573, 2.46408}),
+   camera(windowWidth, windowHeight, {0.0f, 0.0f, 3.0f}),
    ctx(this),
    // smileyCube(window, camera),
    lightingCube(window, camera)
@@ -44,6 +51,7 @@ void Application::run()
    glfwSetInputMode(window.GetWindow(), GLFW_CURSOR, GLFW_CURSOR_DISABLED);
    glfwSetCursorPosCallback(window.GetWindow(), mouse_callback);
    glfwSetScrollCallback(window.GetWindow(), scroll_callback);
+   glfwSetFramebufferSizeCallback(window.GetWindow(), framebuffer_size_callback);
 
    while (!glfwWindowShouldClose(window.GetWindow())) {
       processInput();

@@ -18,6 +18,7 @@ public:
    const glm::mat4 GetView() const;
    const glm::mat4 GetProjection() const;
    const glm::vec3& GetPosition() { return cameraPos; }
+   const glm::vec3& GetFront() const { return cameraFront; }
 
 private:
    void UpdateCameraVectors();
