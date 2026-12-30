@@ -82,12 +82,12 @@ void Camera::MoveBackward(float speed)
    cameraPos -= cameraFront * speed;
 }
 
-const glm::mat4 Camera::GetView() const
+glm::mat4 Camera::GetView() const
 {
    return glm::lookAt(cameraPos, cameraPos + cameraFront, cameraUp);
 }
 
-const glm::mat4 Camera::GetProjection() const
+glm::mat4 Camera::GetProjection() const
 {
    return glm::perspective(glm::radians(fov), 800.0f / 600.0f, 0.1f, 100.0f);
 }

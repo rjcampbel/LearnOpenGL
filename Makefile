@@ -22,7 +22,8 @@ LDFLAGS = \
    -framework OpenGL \
    -L/opt/homebrew/lib \
    -L"/System/Library/Frameworks/OpenGL.framework/Libraries" \
-   -lglfw
+   -lglfw \
+   -lassimp
 
 RM = /bin/rm -rf
 

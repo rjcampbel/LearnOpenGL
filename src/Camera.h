@@ -15,9 +15,9 @@ public:
    void MoveForward(float speed);
    void MoveBackward(float speed);
 
-   const glm::mat4 GetView() const;
-   const glm::mat4 GetProjection() const;
-   const glm::vec3& GetPosition() { return cameraPos; }
+   glm::mat4 GetView() const;
+   glm::mat4 GetProjection() const;
+   const glm::vec3& GetPosition() const { return cameraPos; }
    const glm::vec3& GetFront() const { return cameraFront; }
 
 private:
