@@ -19,8 +19,8 @@ public:
 
 private:
    Shader shader{"res/shaders/textured_cube.glsl"};
-   Texture texture1{"res/img/container.jpg", GL_RGB};
-   Texture texture2{"res/img/awesomeface.png", GL_RGBA};
+   Texture texture1{"res/img/container.jpg"};
+   Texture texture2{"res/img/awesomeface.png"};
    Camera& camera;
    Window& window;
    VertexArray va;

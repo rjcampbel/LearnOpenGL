@@ -22,6 +22,9 @@ private:
    Window window;
    Camera camera;
    Context ctx;
+   float deltaTime;
+   float lastFrame;
+
    // SmileyCubeApp smileyCube;
-   LightingCube lightingCube;
+   // LightingCube lightingCube;
 };

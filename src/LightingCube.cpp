@@ -6,9 +6,9 @@
 
 
 LightingCube::LightingCube(Window& window, Camera& camera) :
-   texture("res/img/container2.png", GL_RGBA),
-   texture_spec("res/img/container2_specular.png", GL_RGBA),
-   texture_emit("res/img/matrix.jpg", GL_RGB),
+   texture("res/img/container2.png"),
+   texture_spec("res/img/container2_specular.png"),
+   texture_emit("res/img/matrix.jpg"),
    camera(camera),
    window(window),
    vb(tex_cube::vertices, sizeof(tex_cube::vertices))

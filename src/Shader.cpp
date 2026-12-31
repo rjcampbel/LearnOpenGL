@@ -118,8 +118,6 @@ Shader::~Shader()
 void Shader::Bind() const
 {
    GL_CALL(glUseProgram(m_RendererId));
-   GL_CALL(glUniform1i(glGetUniformLocation(m_RendererId, "texture1"), 0));
-   GL_CALL(glUniform1i(glGetUniformLocation(m_RendererId, "texture2"), 1));
 }
 
 void Shader::Unbind() const
