@@ -6,6 +6,8 @@
 #include "Context.h"
 #include "LightingCube.h"
 #include "SmileyCubeApp.h"
+#include "GuitarBackpackApp.h"
+
 class Application
 {
 public:
@@ -21,10 +23,12 @@ private:
 
    Window window;
    Camera camera;
+   Renderer renderer;
    Context ctx;
    float deltaTime;
    float lastFrame;
 
    // SmileyCubeApp smileyCube;
    // LightingCube lightingCube;
+   GuitarBackpack guitarBackpack;
 };

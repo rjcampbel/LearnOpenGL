@@ -22,10 +22,6 @@ LightingCube::LightingCube(Window& window, Camera& camera) :
 
 void LightingCube::Render(Renderer& renderer)
 {
-   float currentFrame = glfwGetTime();
-   deltaTime = currentFrame - lastFrame;
-   lastFrame = currentFrame;
-
    renderer.Clear(0.1f, 0.1f, 0.1f, 1.0f);
 
    glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
@@ -122,7 +118,7 @@ void LightingCube::Render(Renderer& renderer)
    }
 }
 
-void LightingCube::ProcessInput()
+void LightingCube::ProcessInput(float deltaTime)
 {
    const float cameraSpeed = 2.5 * deltaTime;
 

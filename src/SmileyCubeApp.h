@@ -15,7 +15,7 @@ public:
    virtual ~SmileyCubeApp();
 
    void Render(Renderer& renderer);
-   void ProcessInput();
+   void ProcessInput(float deltaTime);
 
 private:
    Shader shader{"res/shaders/textured_cube.glsl"};
@@ -40,7 +40,5 @@ private:
       glm::vec3(-1.3f,  1.0f, -1.5f)
    };
 
-   float deltaTime;
-   float lastFrame;
    float mix_ratio = 0.0f;
 };

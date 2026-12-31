@@ -17,7 +17,7 @@ public:
    virtual ~LightingCube() = default;
 
    void Render(Renderer& renderer);
-   void ProcessInput();
+   void ProcessInput(float deltaTime);
 
 private:
    Shader cubeShader{"res/shaders/lighted_cube.glsl"};
@@ -52,7 +52,5 @@ private:
       glm::vec3( 0.0f,  0.0f, -3.0f)
    };
 
-   float deltaTime;
-   float lastFrame;
    float mix_ratio = 0.0f;
 };

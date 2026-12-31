@@ -2,7 +2,6 @@
 
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-#include <GLFW/glfw3.h>
 #include <iostream>
 
 Camera::Camera(int windowWidth, int windowHeight, glm::vec3 position) :

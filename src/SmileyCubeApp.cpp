@@ -21,10 +21,6 @@ SmileyCubeApp::~SmileyCubeApp()
 
 void SmileyCubeApp::Render(Renderer& renderer)
 {
-   float currentFrame = glfwGetTime();
-   deltaTime = currentFrame - lastFrame;
-   lastFrame = currentFrame;
-
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
    texture1.Bind();
    texture2.Bind();
@@ -48,7 +44,7 @@ void SmileyCubeApp::Render(Renderer& renderer)
    }
 }
 
-void SmileyCubeApp::ProcessInput()
+void SmileyCubeApp::ProcessInput(float deltaTime)
 {
    const float cameraSpeed = 2.5 * deltaTime;
 
