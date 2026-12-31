@@ -48,7 +48,7 @@ $(OBJS): bin/%.o: src/%.cpp Makefile | $(BIN_DIR)
 	@$(CC) $(CFLAGS) $(DEPFLAGS) $(INCFLAGS) -c $< -o $@
 
 $(BIN_DIR):
-	mkdir -p $@
+	@mkdir -p $@
 
 clean:
 	@echo "Cleaning all targets"
