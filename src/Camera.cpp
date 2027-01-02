@@ -10,6 +10,8 @@ Camera::Camera(int windowWidth, int windowHeight, glm::vec3 position) :
    cameraUp(),
    cameraRight(),
    worldUp(0.0f, 1.0f, 0.0f),
+   windowWidth(windowWidth),
+   windowHeight(windowHeight),
    pitch(0.0f),
    yaw(-90.0f),
    lastX(windowWidth / 2),
@@ -88,7 +90,7 @@ glm::mat4 Camera::GetView() const
 
 glm::mat4 Camera::GetProjection() const
 {
-   return glm::perspective(glm::radians(fov), 800.0f / 600.0f, 0.1f, 100.0f);
+   return glm::perspective(glm::radians(fov), static_cast<float>(windowWidth) / windowHeight, 0.1f, 100.0f);
 }
 
 void Camera::UpdateCameraVectors()
@@ -100,12 +102,4 @@ void Camera::UpdateCameraVectors()
    cameraFront = glm::normalize(front);
    cameraRight = glm::normalize(glm::cross(cameraFront, worldUp));
    cameraUp = glm::normalize(glm::cross(cameraRight, cameraFront));
-
-   std::cout << "Front: " << cameraFront.x << ", " << cameraFront.y << ", " << cameraFront.z  << std::endl;
-   std::cout << "Pos: " << cameraPos.x << ", " << cameraPos.y << ", " << cameraPos.z << std::endl;
-   std::cout << "Yaw: " << yaw << std::endl;
-   std::cout << "Pitch: " << pitch << std::endl;
-   std::cout << "LastX: " << lastX << std::endl;
-   std::cout << "LastY: " << lastY << std::endl;
-   std::cout << "FOV: " << fov << std::endl;
 }

@@ -30,6 +30,8 @@ private:
    glm::vec3 cameraRight;
    glm::vec3 worldUp;
 
+   int windowWidth;
+   int windowHeight;
    float pitch;
    float yaw;
    float lastX;
