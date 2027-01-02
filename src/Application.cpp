@@ -34,9 +34,12 @@ Application::Application(int windowWidth, int windowHeight) :
    activeApp(nullptr),
    smileyCube(nullptr),
    lightingCube(nullptr),
-   guitarBackpack(nullptr)
+   guitarBackpack(nullptr),
+   depthTest(nullptr)
 {
    window.SetContext(&ctx);
+   depthTest = std::make_unique<DepthTest>(camera, window, renderer);
+   activeApp = depthTest.get();
 }
 
 void Application::run()

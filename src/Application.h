@@ -1,13 +1,13 @@
 #pragma once
 
-#include "Window.h"
-
 #include "Camera.h"
 #include "Context.h"
-#include "LightingCube.h"
-#include "SmileyCubeApp.h"
+#include "DepthTest.h"
 #include "GuitarBackpackApp.h"
 #include "iApplication.h"
+#include "LightingCube.h"
+#include "SmileyCubeApp.h"
+#include "Window.h"
 
 #include <memory>
 
@@ -35,4 +35,5 @@ private:
    std::unique_ptr<SmileyCubeApp> smileyCube;
    std::unique_ptr<LightingCube> lightingCube;
    std::unique_ptr<GuitarBackpack> guitarBackpack;
+   std::unique_ptr<DepthTest> depthTest;
 };
