@@ -31,9 +31,10 @@ Application::Application(int windowWidth, int windowHeight) :
    window(windowWidth, windowHeight),
    camera(windowWidth, windowHeight, {0.0f, 0.0f, 3.0f}),
    ctx(this),
-   // smileyCube(window, camera),
-   // lightingCube(window, camera)
-   guitarBackpack(window, camera, renderer)
+   activeApp(nullptr),
+   smileyCube(nullptr),
+   lightingCube(nullptr),
+   guitarBackpack(nullptr)
 {
    window.SetContext(&ctx);
 }
@@ -55,9 +56,7 @@ void Application::run()
 
       renderer.Clear(0.05f, 0.05f, 0.05f, 1.0f);
 
-      // smileyCube.Render(renderer);
-      // lightingCube.Render(renderer);
-      guitarBackpack.Render();
+      activeApp->Draw();
 
        /* Swap front and back buffers */
       GL_CALL(glfwSwapBuffers(window.GetWindow()));
@@ -87,7 +86,6 @@ void Application::processInput()
    if (glfwGetKey(window.GetWindow(), GLFW_KEY_D) == GLFW_PRESS) {
       camera.MoveRight(cameraSpeed);
    }
-   // smileyCube.ProcessInput(deltaTime);
-   // lightingCube.ProcessInput(deltaTime);
-   guitarBackpack.ProcessInput(deltaTime);
+
+   activeApp->ProcessInput(deltaTime);
 }

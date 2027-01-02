@@ -7,6 +7,9 @@
 #include "LightingCube.h"
 #include "SmileyCubeApp.h"
 #include "GuitarBackpackApp.h"
+#include "iApplication.h"
+
+#include <memory>
 
 class Application
 {
@@ -27,8 +30,9 @@ private:
    Context ctx;
    float deltaTime;
    float lastFrame;
+   iApplication* activeApp;
 
-   // SmileyCubeApp smileyCube;
-   // LightingCube lightingCube;
-   GuitarBackpack guitarBackpack;
+   std::unique_ptr<SmileyCubeApp> smileyCube;
+   std::unique_ptr<LightingCube> lightingCube;
+   std::unique_ptr<GuitarBackpack> guitarBackpack;
 };

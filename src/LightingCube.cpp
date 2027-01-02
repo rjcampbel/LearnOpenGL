@@ -5,12 +5,13 @@
 #include <GLFW/glfw3.h>
 
 
-LightingCube::LightingCube(Window& window, Camera& camera) :
+LightingCube::LightingCube(Window& window, Camera& camera, Renderer& renderer) :
    texture("res/img/container2.png"),
    texture_spec("res/img/container2_specular.png"),
    texture_emit("res/img/matrix.jpg"),
    camera(camera),
    window(window),
+   renderer(renderer),
    vb(tex_cube::vertices, sizeof(tex_cube::vertices))
 {
    layout.Push<float>(3);
@@ -20,7 +21,7 @@ LightingCube::LightingCube(Window& window, Camera& camera) :
    va_light.AddBuffer(vb, layout);
 }
 
-void LightingCube::Render(Renderer& renderer)
+void LightingCube::Draw()
 {
    renderer.Clear(0.1f, 0.1f, 0.1f, 1.0f);
 

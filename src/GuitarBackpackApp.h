@@ -1,12 +1,13 @@
 #pragma once
 
 #include "Camera.h"
+#include "iApplication.h"
 #include "Renderer.h"
 #include "Shader.h"
 #include "Model.h"
 #include "Window.h"
 
-class GuitarBackpack
+class GuitarBackpack : public iApplication
 {
 public:
    GuitarBackpack(Window& window, Camera& camera, Renderer& renderer);

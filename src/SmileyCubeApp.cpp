@@ -4,9 +4,10 @@
 
 #include <GLFW/glfw3.h>
 
-SmileyCubeApp::SmileyCubeApp(Window& window, Camera& camera) :
+SmileyCubeApp::SmileyCubeApp(Window& window, Camera& camera, Renderer& renderer) :
    camera(camera),
    window(window),
+   renderer(renderer),
    vb(tex_cube::vertices, sizeof(tex_cube::vertices))
 {
    layout.Push<float>(3);
@@ -19,7 +20,7 @@ SmileyCubeApp::~SmileyCubeApp()
 {
 }
 
-void SmileyCubeApp::Render(Renderer& renderer)
+void SmileyCubeApp::Draw()
 {
    renderer.Clear(0.2f, 0.3f, 0.3f, 1.0f);
    texture1.Bind();

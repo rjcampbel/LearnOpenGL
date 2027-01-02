@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Camera.h"
+#include "iApplication.h"
 #include "Renderer.h"
 #include "Shader.h"
 #include "Texture.h"
@@ -10,13 +11,13 @@
 #include "VertexBufferLayout.h"
 #include "Window.h"
 
-class LightingCube
+class LightingCube : public iApplication
 {
 public:
-   LightingCube(Window& window, Camera& camera);
+   LightingCube(Window& window, Camera& camera, Renderer& renderer);
    virtual ~LightingCube() = default;
 
-   void Render(Renderer& renderer);
+   void Draw();
    void ProcessInput(float deltaTime);
 
 private:
@@ -27,6 +28,7 @@ private:
    Texture texture_emit;
    Camera& camera;
    Window& window;
+   Renderer& renderer;
    VertexArray va_cube;
    VertexArray va_light;
    VertexBuffer vb;

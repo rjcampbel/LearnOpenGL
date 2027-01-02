@@ -11,10 +11,10 @@
 class SmileyCubeApp
 {
 public:
-   SmileyCubeApp(Window& window, Camera& camera);
+   SmileyCubeApp(Window& window, Camera& camera, Renderer& renderer);
    virtual ~SmileyCubeApp();
 
-   void Render(Renderer& renderer);
+   void Draw();
    void ProcessInput(float deltaTime);
 
 private:
@@ -23,6 +23,7 @@ private:
    Texture texture2{"res/img/awesomeface.png"};
    Camera& camera;
    Window& window;
+   Renderer& renderer;
    VertexArray va;
    VertexBuffer vb;
    VertexBufferLayout layout;
