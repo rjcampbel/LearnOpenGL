@@ -28,22 +28,20 @@ void DepthTest::Draw()
    shader.Bind();
    shader.SetUniformMatrix4fv("view", camera.GetView());
    shader.SetUniformMatrix4fv("projection", camera.GetProjection());
+   shader.SetUniform1i("texture1", 0);
 
    glm::mat4 model = glm::mat4(1.0f);
    model = glm::translate(model, glm::vec3(-1.0f, 0.0f, -1.0f));
    shader.SetUniformMatrix4fv("model", model);
    cubeTexture.Bind();
-   shader.SetUniform1i("texture1", 0);
    renderer.Draw(cubeVAO, shader, 0, 36);
 
    model = glm::mat4(1.0f);
    model = glm::translate(model, glm::vec3(2.0f, 0.0f, 0.0f));
    shader.SetUniformMatrix4fv("model", model);
-
    renderer.Draw(cubeVAO, shader, 0, 36);
 
    floorTexture.Bind();
-   shader.SetUniform1i("texture1", 0);
    shader.SetUniformMatrix4fv("model", glm::mat4(1.0f));
    renderer.Draw(floorVAO, shader, 0, 36);
 }
